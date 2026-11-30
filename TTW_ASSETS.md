@@ -22,7 +22,7 @@ All missing assets are wired up with the reusable `.ph` (Placeholder) component.
 | 11 | 3. Celebrities | Rhea Seehorn | `public/assets/ttw/celebs/rhea-seehorn.jpg` | 377×417 | Sourced from Figma (`0caba051...`) | Active |
 | 12 | 4. Partner Logos | 18 Partner Logos | `public/assets/*.png` | Various | Existing codebase | Active |
 | 13 | 5. Reuse Loop | Pour | `public/assets/ttw/loop/pour.jpg` | 1:1 (600×600) | User provided asset (`media_1793859102068...`) | Active |
-| 14 | 5. Reuse Loop | Return | `public/assets/ttw/loop/return.jpg` | 1:1 (600×600) | Jack Johnson at return bin | Active |
+| 14 | 5. Reuse Loop | Return | `public/assets/ttw/loop/return.jpg` | 1:1 (600×600) | Festival guest returning r.Cups at a yellow return bin (user provided, IMG_3626) | Active |
 | 15 | 5. Reuse Loop | Clean | `public/assets/ttw/loop/clean.png` | 1:1 (600×600) | User provided asset (`media_1793859119853...`) | Active |
 | 16 | 5. Reuse Loop | Reuse | `public/assets/ttw/loop/reuse.jpg` | 1:1 (600×600) | User provided asset (`media_1793859102117...`) | Active |
 | 16b | 5. Reuse Loop | International Reuse Symbol Icon (IMG-05) | `public/assets/ttw/reuse-symbol.svg` | Vector (22×22) | PR3 Standards (pr3standards.org/the-reuse-symbol) | Active |

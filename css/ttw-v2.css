@@ -1338,7 +1338,7 @@
 }
 
 .loop-node__img--return {
-  object-position: center 25%;
+  object-position: center;
 }
 
 .loop-node__label {
