@@ -2176,10 +2176,26 @@
 
 /* R1: compact floating CTA on mobile so it never covers hero copy; legend gets clearance */
 @media (max-width: 720px) {
+  /* Docked to the bottom edge of the viewport: flat bottom, rounded top only */
   .persistent-cta {
-    width: auto;
-    padding: 6px;
-    bottom: 16px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    transform: translateY(0);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-radius: 16px 16px 0 0;
+    border-bottom: 0;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18);
+  }
+  .persistent-cta.is-hidden {
+    transform: translateY(100%);
+  }
+  .persistent-cta__inner {
+    display: block;
+  }
+  .persistent-cta__btn {
+    width: 100%;
   }
   .persistent-cta__text {
     display: none;
