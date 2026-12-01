@@ -1448,7 +1448,8 @@
    MODULE 6: What's Inside — Technology Card (T07)
    ========================================================================== */
 .os-card__image--technology {
-  background-color: #CFD5DC;
+  background-color: #ffffff;
+  border-bottom: 1px solid #CFD5DC;
   display: flex;
   align-items: center;
   justify-content: center;
