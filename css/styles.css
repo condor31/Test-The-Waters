@@ -3325,24 +3325,29 @@ p:last-child {
   line-height: 1.55;
 }
 
-.footnote-ref {
-  font-size: 0.7em;
+.footnote-ref,
+.fn-ref {
+  font-size: 0.55em;
   line-height: 0;
   vertical-align: super;
-  font-weight: 700;
-  padding-left: 2px;
+  font-weight: 400;
+  padding-left: 1px;
   white-space: nowrap;
 }
 
-.footnote-ref a {
+.footnote-ref a,
+.fn-ref a {
   position: relative;
   display: inline-block;
   color: inherit;
+  opacity: 0.6;
   text-decoration: none;
-  padding: 2px 2px;
+  padding: 2px 1px;
+  transition: opacity 0.15s ease, color 0.15s ease;
 }
 
-.footnote-ref a::before {
+.footnote-ref a::before,
+.fn-ref a::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -3352,8 +3357,17 @@ p:last-child {
   min-height: 36px;
 }
 
-.footnote-ref a:hover {
-  text-decoration: underline;
+.footnote-ref a:hover,
+.fn-ref a:hover {
+  text-decoration: none;
+  opacity: 1;
+}
+
+.footnote-ref a:focus-visible,
+.fn-ref a:focus-visible {
+  opacity: 1;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 /* Sources List Section */

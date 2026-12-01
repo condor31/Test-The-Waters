@@ -841,7 +841,7 @@ function initPersistentCta() {
       if (rect.top < window.innerHeight) inBottom = true;
     }
 
-    const shouldShow = scrollY > 250 && !inHero && !inBottom;
+    const shouldShow = !inBottom;
     persistentCta.classList.toggle("is-hidden", !shouldShow);
   }
 

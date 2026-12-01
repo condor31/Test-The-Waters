@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroStats(prefersReducedMotion);
   initBrandAnthem();
   initMotionToggles();
+  initRangeDeselect();
   initStatBand(prefersReducedMotion);
 });
 
@@ -342,5 +343,46 @@ function initMotionToggles() {
         }
       }
     });
+  });
+}
+
+
+/**
+ * 6. Investment range pills: radios that can be deselected (R39).
+ * Click the selected amount to clear it; Escape inside the group clears it too.
+ * Native radio semantics are kept; "none selected" is a valid state (the field is optional).
+ */
+function initRangeDeselect() {
+  document.querySelectorAll(".range-group").forEach((group) => {
+    const radios = [...group.querySelectorAll('input[type="radio"]')];
+    const clearAll = () => {
+      radios.forEach((r) => {
+        r.checked = false;
+        delete r.dataset.sel;
+      });
+    };
+    radios.forEach((r) => {
+      if (r.checked) r.dataset.sel = "1";
+      r.addEventListener("click", () => {
+        if (r.dataset.sel === "1") {
+          clearAll();
+          r.dispatchEvent(new Event("change", { bubbles: true }));
+        } else {
+          radios.forEach((o) => delete o.dataset.sel);
+          r.dataset.sel = "1";
+        }
+      });
+    });
+    group.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!radios.some((r) => r.checked)) return;
+      // Don't let Escape also close the surrounding dialog when it only clears a selection.
+      e.preventDefault();
+      e.stopPropagation();
+      clearAll();
+      radios[0].dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const form = group.closest("form");
+    form?.addEventListener("reset", () => radios.forEach((r) => delete r.dataset.sel));
   });
 }

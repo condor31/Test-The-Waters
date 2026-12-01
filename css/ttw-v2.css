@@ -251,7 +251,8 @@
 }
 
 .fn-backref:hover {
-  text-decoration: underline;
+  text-decoration: none;
+  opacity: 0.7;
 }
 
 .module-cta {
@@ -1191,7 +1192,16 @@
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(var(--marquee-distance, -50%), 0, 0);
+  }
+}
+
+@-webkit-keyframes marquee-scroll {
+  from {
+    -webkit-transform: translate3d(0, 0, 0);
+  }
+  to {
+    -webkit-transform: translate3d(var(--marquee-distance, -50%), 0, 0);
   }
 }
 
@@ -1317,8 +1327,8 @@
 
 .loop-node__thumb,
 .loop-node .ph {
-  width: clamp(90px, 15vw, 130px);
-  height: clamp(90px, 15vw, 130px);
+  width: clamp(90px, 20vw, 190px);
+  height: clamp(90px, 20vw, 190px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
@@ -1409,12 +1419,12 @@
     left: 14%;
   }
   .loop-node__thumb {
-    width: 64px;
-    height: 64px;
+    width: 88px;
+    height: 88px;
   }
   .loop-node__img {
-    width: 64px;
-    height: 64px;
+    width: 88px;
+    height: 88px;
   }
   .loop-node__label {
     padding: 3px 8px;
@@ -1438,7 +1448,7 @@
    MODULE 6: What's Inside — Technology Card (T07)
    ========================================================================== */
 .os-card__image--technology {
-  background-color: #ffffff;
+  background-color: #CFD5DC;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1838,7 +1848,7 @@
   padding: 0;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: clamp(16px, 2vw, 28px);
 }
 
@@ -1860,12 +1870,6 @@
 
 .proceeds-note em {
   font-style: italic;
-}
-
-@media (max-width: 1100px) {
-  .proceeds-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 720px) {
@@ -2088,5 +2092,99 @@
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+
+/* ==========================================================================
+   Batch 5 additions
+   ========================================================================== */
+
+/* R7: hero legend spans the full width (with page gutters), outside the hero card */
+.hero-composed__disclaimer-wrap--full {
+  max-width: none;
+  padding: 16px var(--section-pad-x) 32px;
+  box-sizing: border-box;
+}
+.hero-composed__disclaimer-wrap--full .hero-composed__disclaimer {
+  width: 100%;
+  max-width: none;
+}
+
+/* R2: Form C sentence under the proceeds cards */
+.proceeds-note {
+  margin: clamp(20px, 3vw, 32px) auto 0;
+  max-width: 720px;
+  padding: 14px 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #111111;
+}
+
+/* R6: revenue growth callout */
+.growth-callout {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 48px);
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 6px solid var(--yellow);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.growth-callout p { margin: 0; }
+.growth-callout__label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a5568;
+}
+.growth-callout__num {
+  display: inline-block;
+  font-size: clamp(64px, 12vw, 120px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #000000;
+  background: linear-gradient(transparent 62%, var(--yellow) 62%);
+  padding: 0 8px;
+}
+.growth-callout__stat { margin: 12px 0 8px !important; }
+.growth-callout__text {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.4;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* R9: team placeholder (R36) */
+.carousel__image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #CFD5DC;
+  color: #4a5568;
+  font-size: 64px;
+  font-weight: 800;
+}
+
+/* R1: compact floating CTA on mobile so it never covers hero copy; legend gets clearance */
+@media (max-width: 720px) {
+  .persistent-cta {
+    width: auto;
+    padding: 6px;
+    bottom: 16px;
+  }
+  .persistent-cta__text {
+    display: none;
+  }
+  .hero-composed__disclaimer-wrap--full {
+    padding-bottom: 88px;
   }
 }
