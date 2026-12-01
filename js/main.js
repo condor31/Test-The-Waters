@@ -884,7 +884,7 @@ function initFloatingForm() {
     if (!dialog.open) {
       dialog.showModal();
       const firstInput = form.querySelector("input:not([type=hidden])");
-      if (firstInput) firstInput.focus();
+      if (firstInput) firstInput.focus({ preventScroll: true });
     }
   };
 

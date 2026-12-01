@@ -2204,3 +2204,29 @@
     padding-bottom: 88px;
   }
 }
+
+/* Mobile: form sheet slides up from the bottom of the screen (ease in/out, 500ms) */
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .float-dialog[open] .float-dialog__panel {
+    animation: float-sheet-up 0.5s ease-in-out both;
+  }
+  .float-dialog[open]::backdrop {
+    animation: float-backdrop-in 0.5s ease-in-out both;
+  }
+  @keyframes float-sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes float-backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
