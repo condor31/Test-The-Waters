@@ -2231,3 +2231,21 @@
     }
   }
 }
+
+/* Corporate logo placements: video strip at top of page (white mark) and composed hero (dark mark) */
+.page-logo {
+  display: block;
+  height: auto;
+}
+.page-logo--hero {
+  width: clamp(84px, 10vw, 120px);
+  margin: 0 auto 4px;
+}
+.page-logo--reel {
+  position: absolute;
+  top: clamp(20px, 4vw, 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(84px, 10vw, 120px);
+  z-index: 5;
+}
