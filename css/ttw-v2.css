@@ -1255,9 +1255,14 @@
 
 .reuse-loop__arc {
   fill: none;
-  stroke: rgba(83, 87, 90, 0.55);
+  /* Solid color (the old 55% grey blended on the yellow) so dashes and arrowheads match exactly */
+  stroke: #a08e32;
   stroke-width: 2.5;
   stroke-dasharray: 4 4;
+}
+
+#loop-arrowhead path {
+  fill: #a08e32;
 }
 
 .reuse-loop__highlight {
