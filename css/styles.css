@@ -2204,7 +2204,8 @@ p:last-child {
 
 .partner-logos__grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* Each logo spans 2 half-columns so a short last row can be offset by half a logo and sit centred. */
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   align-items: center;
   justify-items: center;
   width: 100%;
@@ -2214,6 +2215,7 @@ p:last-child {
 }
 
 .partner-logo-item {
+  grid-column: span 2;
   width: 100%;
   min-width: 0;
   height: 94px;
@@ -2335,21 +2337,17 @@ p:last-child {
   max-width: 130px;
 }
 
+/* Centre the short last row (17 logos). If the logo count changes, update these offsets. */
 @media (min-width: 961px) {
+  /* 5 per row: 5 / 5 / 5 / 2. Logo 16 opens the last row. */
   .partner-logo-item:nth-child(16) {
-    grid-column-start: 2;
-  }
-  .partner-logo-item:nth-child(17) {
-    grid-column-start: 3;
-  }
-  .partner-logo-item:nth-child(18) {
-    grid-column-start: 4;
+    grid-column: 4 / span 2;
   }
 }
 
 @media (max-width: 960px) {
   .partner-logos__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: 24px;
     row-gap: 32px;
   }
@@ -2358,15 +2356,26 @@ p:last-child {
   }
 }
 
+@media (min-width: 601px) and (max-width: 960px) {
+  /* 3 per row: 5 rows of 3, then 2. Logo 16 opens the last row. */
+  .partner-logo-item:nth-child(16) {
+    grid-column: 2 / span 2;
+  }
+}
+
 @media (max-width: 600px) {
   .partner-logos__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 20px;
     row-gap: 24px;
   }
   .partner-logo-item {
     height: 72px;
     padding: 6px 10px;
+  }
+  /* 2 per row: 8 rows of 2, then 1. Logo 17 is alone on the last row. */
+  .partner-logo-item:nth-child(17) {
+    grid-column: 2 / span 2;
   }
 }
 
