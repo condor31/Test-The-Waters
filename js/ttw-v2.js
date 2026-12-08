@@ -273,7 +273,7 @@ function initBrandAnthem() {
 
   const facade = player.querySelector(".brand-anthem__facade");
   const iframeSlot = player.querySelector(".brand-anthem__iframe-slot");
-  const videoId = player.dataset.videoId || "yAKUKKdTXBw";
+  const videoId = player.dataset.videoId || "KZT7sUOv_Y0";
   let hasLoaded = false;
 
   function loadIframe(autoplayMuted = false) {
