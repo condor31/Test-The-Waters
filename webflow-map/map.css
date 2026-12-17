@@ -1,0 +1,329 @@
+/* r.World US Reuse Map: Webflow CSS. Paste inside a style tag in an Embed element
+ * (or Page Settings > Custom Code > Inside head tag). Brand variables are scoped to the map wrapper. */
+.reuse-map-wrapper {
+  --white: #ffffff; --black: #000000; --grey: #53575a; --dark-gray: #333333;
+  --magenta: #ff0099; --blue-cta: #8a2be2; --yellow: #ffd100;
+  font-family: "Inclusive Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.how-it-works__map-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.how-it-works__map-container .reuse-map-wrapper {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.reuse-map-wrapper {
+  background: var(--white);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.reuse-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reuse-map-title {
+  font-family: inherit;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--black);
+  margin: 0;
+}
+
+.reuse-map {
+  width: 100%;
+  position: relative;
+}
+
+.reuse-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.reuse-map-svg .state-path,
+.reuse-map-svg circle.state-path {
+  fill: #d5dae0;
+  stroke: var(--white);
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+  cursor: pointer;
+}
+
+.reuse-map-svg path[class*="-"] {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.2px;
+  pointer-events: none;
+}
+
+.reuse-map-svg .separator1 {
+  stroke: #a8b0b8;
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 2;
+}
+
+/* Category state colors */
+.reuse-map-svg .state-path.status-passed,
+.reuse-map-svg circle.state-path.status-passed {
+  fill: var(--blue-cta);
+}
+
+.reuse-map-svg .state-path.status-pending,
+.reuse-map-svg circle.state-path.status-pending {
+  fill: var(--magenta);
+}
+
+.reuse-map-svg .state-path.status-other,
+.reuse-map-svg circle.state-path.status-other {
+  fill: #d5dae0;
+}
+
+.reuse-map-svg .state-path:hover,
+.reuse-map-svg circle.state-path:hover {
+  filter: brightness(0.85);
+}
+
+.reuse-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding-top: 14px;
+  border-top: 1px solid #ededed;
+}
+
+.reuse-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #333333;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.reuse-legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.reuse-legend-item[data-category="passed"] .reuse-legend-swatch,
+.reuse-legend-swatch--passed {
+  background-color: #8a2be2 !important;
+}
+
+.reuse-legend-label {
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.reuse-legend-swatch--hub {
+  width: 18px;
+  height: 18px;
+  background-color: #53575a;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  vertical-align: middle;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.reuse-legend-swatch--hub svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wash-hub-marker {
+  cursor: pointer;
+}
+
+.wash-hub-hit {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.wash-hub-pulse {
+  pointer-events: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  animation: washHubPulse 2.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.wash-hub-pin {
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* Subtle grey circle underneath the wash hub logo */
+.wash-hub-bg {
+  fill: #53575a;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 2px;
+  pointer-events: none;
+  transition: fill 0.18s ease, stroke 0.18s ease;
+}
+
+/* Default state: pure white */
+.wash-hub-logo path,
+.wash-hub-path,
+.wash-hub-letter,
+.wash-hub-dot,
+.reuse-legend-swatch--hub svg path {
+  fill: #ffffff !important;
+  stroke: none !important;
+  pointer-events: none;
+  transition: fill 0.18s ease;
+}
+
+.wash-hub-arc {
+  stroke: #ffffff !important;
+  fill: none !important;
+  pointer-events: none;
+  transition: stroke 0.18s ease;
+}
+
+/* Hover state: highlight to vibrant r.World yellow (#FFD100) */
+.wash-hub-marker:hover .wash-hub-logo path,
+.wash-hub-marker:focus-visible .wash-hub-logo path,
+.wash-hub-marker:hover .wash-hub-path,
+.wash-hub-marker:focus-visible .wash-hub-path,
+.wash-hub-marker:hover .wash-hub-letter,
+.wash-hub-marker:focus-visible .wash-hub-letter,
+.wash-hub-marker:hover .wash-hub-dot,
+.wash-hub-marker:focus-visible .wash-hub-dot {
+  fill: #ffd100 !important;
+}
+
+.wash-hub-marker:hover .wash-hub-bg,
+.wash-hub-marker:focus-visible .wash-hub-bg {
+  stroke: #ffd100;
+  fill: #424649;
+}
+
+.wash-hub-marker:hover .wash-hub-arc,
+.wash-hub-marker:focus-visible .wash-hub-arc {
+  stroke: #ffd100 !important;
+}
+
+.wash-hub-marker:hover .wash-hub-pulse,
+.wash-hub-marker:focus-visible .wash-hub-pulse {
+  stroke: #ffd100;
+  opacity: 0.8;
+  animation-duration: 1.6s;
+}
+
+/* Legend hover highlight: turns brand yellow */
+.reuse-legend-item--hubs:hover .reuse-legend-swatch--hub,
+.reuse-legend-item--hubs:focus-visible .reuse-legend-swatch--hub {
+  background-color: #424649;
+  border-color: #ffd100;
+}
+
+.reuse-legend-item--hubs:hover .reuse-legend-swatch--hub svg path,
+.reuse-legend-item--hubs:focus-visible .reuse-legend-swatch--hub svg path,
+.wash-hubs-group.is-legend-active .wash-hub-logo path,
+.wash-hubs-group.is-legend-active .wash-hub-path,
+.wash-hubs-group.is-legend-active .wash-hub-letter,
+.wash-hubs-group.is-legend-active .wash-hub-dot {
+  fill: #ffd100 !important;
+}
+
+.wash-hubs-group.is-legend-active .wash-hub-bg {
+  stroke: #ffd100;
+  fill: #424649;
+}
+
+.wash-hubs-group.is-legend-active .wash-hub-arc {
+  stroke: #ffd100 !important;
+}
+
+.wash-hubs-group.is-legend-active .wash-hub-pulse {
+  stroke: #ffd100;
+  opacity: 0.9;
+}
+
+@keyframes washHubPulse {
+  0% {
+    r: 23px;
+    opacity: 0.8;
+  }
+  60% {
+    r: 38px;
+    opacity: 0;
+  }
+  100% {
+    r: 38px;
+    opacity: 0;
+  }
+}
+
+.reuse-map__tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #333333;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  transform: translate(-50%, -130%);
+}
+
+
+/* Map keyboard access & focus styles */
+.wash-hub-marker:focus-visible {
+  outline: none;
+}
+
+.wash-hub-marker:focus-visible .wash-hub-logo path,
+.wash-hub-marker:focus-visible .wash-hub-path,
+.wash-hub-marker:focus-visible .wash-hub-letter,
+.wash-hub-marker:focus-visible .wash-hub-dot {
+  fill: var(--yellow) !important;
+}
+
+.wash-hub-marker:focus-visible .wash-hub-bg {
+  stroke: var(--yellow);
+  fill: #424649;
+}
+
+.wash-hub-marker:focus-visible .wash-hub-arc {
+  stroke: var(--yellow) !important;
+}
+
+.wash-hub-marker:focus-visible .wash-hub-pulse {
+  stroke: var(--yellow);
+  opacity: 0.9;
+}
+
+.reuse-legend-item:focus-visible {
+  outline: 2px solid var(--blue-cta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
